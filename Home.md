@@ -7,7 +7,8 @@ Although the preferred way to run Mantis is via our web interface, we provide th
 Mantis is a server type application that requires two types of data. Initialization data and runtime data.
 
 # Initialization data
-A complete list of initialization data can be found here.
+A complete list of initialization data can be found [here](https://github.com/giorgk/Mantis/wiki/Initialization-Data).
+
 The only application of Mantis at the moment is the on the Central Valley.
 The input data are few GBs so they are not available under this repository.  
 
