@@ -20,7 +20,7 @@ The input message has the KEYWORD VALUE format using spaces as separation charac
 
 The input message has to be one line. The end line character `\n` indicates the end of the message.
 
-Details about the input message options can be found here
+Details about the input message options can be found [here](https://github.com/giorgk/Mantis/wiki/Runtime-Data).
 
 # Output data
 
