@@ -105,6 +105,8 @@ At some point the crops codes will be identical for all loading scenarios.
 * maxPixels : The maximum number of cells to consider as the source area
 * percPixels: : The number of cells to consider as the source area is calculated as percentage of the total source area for each streamline
 
+## __PixelRadius__ [Disabled] This is an integer with default value equal to 0. Zero means that the loading function is taken directly from the pixel that intesects with the exit point of the streamline. Setting that to 1, the simulation will also use the average loading including the 8 surrounding pixels. Every increment of this value adds a layer of pixels. The simulation runtime increases exponentially with this number. Each pixel is 0.25 ha. Setting this to 1 will use the loading from an area of 2.25 ha, while for 2 the contributing area becomes 6.25 ha 
+
 Set any of the above parameters to -9 to deactivate them.
 
 # Methods to narrow the simulation ranges
