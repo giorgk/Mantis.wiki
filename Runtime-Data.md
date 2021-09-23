@@ -140,4 +140,5 @@ Printing all the files is time consuming while the urf, lf and btc files tend to
 
 __This should be used for debug purposes only__
 
-# __ENDofMSG__ This is a keyword that when found indicates that the message has been read in a correct way.
+# __ENDofMSG__ 
+This is a keyword that when found indicates that the message has been read in a correct way.
