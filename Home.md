@@ -4,13 +4,13 @@ Here you can find the information you need to run and interact with Mantis.
 
 Although the preferred way to run Mantis is via our web interface, we provide the option to run and interact with it locally on a desktop PC. 
 
-Mantis is a server type application that requires two types of data. Initialization data and runtime data.
+Mantis is a server type application that requires two types of data. **Initialization** data and **runtime** data.
 
 # Initialization data
 A complete list of initialization data can be found [here](https://github.com/giorgk/Mantis/wiki/Initialization-Data).
 
 The only application of Mantis at the moment is the on the Central Valley.
-The input data are few GBs so they are not available under this repository.  
+The input data are a few GBs, so they are not available under this repository.  
 
 
 # Runtime data
@@ -31,12 +31,12 @@ STATUS Nwell Nyr v1 v2 ... vlast ENDMSG\n
 where
 
 * __STATUS__ 1 for success and 0 for failure. </br>
- If the status is 0 then a message will follow instead the numbers. </br>
+ If the status is 0 then a message will follow instead of the numbers. </br>
  If the status is 1 then the following info is listed:
 
- * __Number of wells `Nwell` in the selected regions__ [int]
+ * __Number of wells__ `Nwell` in the selected regions [int]
 
- * __Number of years__ '  `Nyr` number of simulation years [int]
+ * __Number of years__  `Nyr` number of simulation years [int]
 
  * __BreakThrough Curve values__ [float]: Repeat this for `Nwell x Nyr`. The first `Nyr` values correspond to the BTC of the first well, the next `Nyr` values correspond to the second well and so on so forth.
 
