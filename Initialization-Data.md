@@ -126,9 +126,9 @@ where `Eid` is the well id, `X,Y,D,S,Q` are the coordinates, depth, screen lengt
 Each urf file has the following format
 ```
 nurfs ScenarioName LGNRM
-Eid Sid ROW COL InRiver m s w
+Eid Sid ROW COL InRiver m s w Npxl
 ```
-where `Eid` and `Sid` are the well and streamline ids, `ROW COL` are the cell indices where this streamline exits the domain, `m s` are the mean and standard deviation parameter and `w` is the weight.
+where `Eid` and `Sid` are the well and streamline ids, `ROW COL` are the cell indices where this streamline exits the domain, `m s` are the mean and standard deviation parameter and `w` is the weight. `Npxl` is an approximation of the source area in cells for the streamline.
 
 * __UNSAT__ A file that contains the values of `Depth/Recharge`. 
 * __RCH__ A file the contains the recharge values

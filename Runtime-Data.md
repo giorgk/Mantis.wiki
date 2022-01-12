@@ -1,52 +1,78 @@
-Input message options:
+# Input message options:
 
 The keywords have to use the exact lower Capital case as it appears on the list but they can be listed in any order
 
-# __endSimYear__ 
-[integer YYYY] The simulation always starts at 1945 and continues up to this year. The value has to be greater than 1945 of course. Currently there is an upper hardcoded limit of 2500. Yet if  the end year is less than 1990 or greater than 2500 it gets reset to 2100.
+## General Options
+|Keyword | Type |Description|
+|--|--|--|
+|endSimYear| Integer | The simulation always starts at 1945 and continues up to this year. The value has to be greater than 1945. At the moment, there is an upper hardcoded limit of 2500. Yet if the end year is less than 2020 or greater than 2500 it gets reset to 2100.|
+|startRed| Integer YYYY| The year to start the reduction applications. This should be always between 1945 and `endSimYear`. If not it gets reset to 2020.|
+|endRed| Integer YYYY|The year to fully implement the reduction application rates. This should always be between `startRed+1` and `endSimYear`. If not it gets reset to `startRed` + 1.
+|flowScen| String | The name of the flow scenario to use in the simulation. The list of the [flow scenario table]() shows the current valid entries.|    
+|unsatScen| String | The unsaturated scenario name. Valid options are given in the [unsaturated scenarios table]().|
+|wellType|String| The types of wells to simulate. Valid options are: <ul><li> `VI` Virtual Irrigation and Public supply wells </li><li>`VD` Virtual Domestic wells </li><li>`VM` Virtual Monitoring wells</li></ul>
+|unsatWC| Float | This is the unsaturated mobile water content coefficient. This is a multiplier coefficient to the Depth/Recharge value. A reasonable range is 0 - 0.5. |
+|rchScen|String| This is used only when `isLoadConc= 0`. If it is omitted it gets the name of the `flowScen`.|
+|bMap|String| The background map. This is one of the entries of the [Background Map table]().
+|Nregions| [integer string1 string2 </br>: stringN]| This is the number of subregions to consider during the simulation. This number is followed by `Nregions` names of the regions. Therefore, the format should look like the following: <ul><li> 1 CentralValley (If the user has selected _CentralValley_ as background map) </li><li>2 SanJoaquinValley TulareLakeBasin (if the user has selected _Basins_ as background map)</li><li>4 Subregion2 Subregion17 Subregion12 Subregion8 (if the user has selected _Subregions_ as background map)</li></ul> See also the [Regions table]()
 
-# __startRed__ 
-[integer YYYY] The year to start the reduction applications. This should be always between 1945 and `endSimYear`. If not it gets reset to 2020
+## Modify Selection options
+The following four options can be used to modify further the spatial selection of the simulation
+|Keyword | Type |Description|
+|--|--|--|
+|RadSelect|Float| After the keyword 3 floating numbers are expected `cx`, `cy`, `radius`. The coordinates must be given in the 3310 coordinate system and the radius in m. The simulation will use only wells that are closer than `radius` from the center (`cx`, `cy`).|
+|RectSelect| Float|After the keyword 4 floating numbers are expected. `xmin`, `ymin`, `xmax`, `ymax`. The simulation will include the wells inside the rectangle defined by the two points (`xmin`,`ymin`) and (`xmax`, `ymax`).|
+|DepthRange|Float|After the keyword 2 floats are expected. `Dmin`, `Dmax`. The simulation will include the wells that the depth is greater that `Dmin` and less that `Dmax`.|
+|ScreenLenRange|Float| After the keyword 2 floats are expected. `SLmin`, `SLmax`. The simulation will include the wells that their screen length is greater that `SLmin` and less that `SLmax`.|
 
-# __endRed__ 
-[integer ####] The year to fully implement the reduction application rates. This should always be between `startRed+1` and `endSimYear`. If not it gets reset to `startRed` + 1. 
 
-# __flowScen__ 
-[string] This is a keyword from the following list: 
+## Loading Scenario Options
+|Keyword | Type |Description|
+|--|--|--|
+|loadScen| String | The name of the Loading scenario. The list of loading scenarios is given at the [Loading scenario table](). | 
+|loadSubScen|String| If the loading scenario `loadScen` is of type `RASTER` and it is loaded during initialization then this is the sub Scenario name. For the [RASTER example of NO3 data](https://github.com/giorgk/Mantis/wiki/Initialization-Data#data) valid loadSubScen names would be `test100`, `test50`.|
+|modifierName| String| If the `loadScen` is of type raster then it is possible to use another raster to modify the original raster. This is the name of the file with the new raster. It has to be in hdf5 format.
+|modifierType| String| This is used only when a modifier is supplied. There are two available modifiers the `Replace` and `Multiply`.|
+|isLoadConc| Integer| <ul><li> 1 if the loading is in `mg/l` </li><li>0 if the loading is in ``kg/ha/year`</li></ul>|
+|Ncrops|Mixed|[integer, integer1 float1, integer2 float2,...,integerN floatN] The first integer is the number of crops to select for loading reduction. Then `Ncrops` pair of [int float] values which correspond to crop ids reduction percent.| 
 
-|Flow scenarios| Description |
+# Miscellaneous options
+|Keyword | Type |Description|
+|--|--|--|
+|SourceArea|Mixed| This is used to modify the source area of the Irrigation wells. This is only for experimental purposes. After the keyword 4 numbers are expected <ul><li> Npixels: (_integer_) The number of cells to consider as the source area </li><li>minPixels: (_integer_) The minimum number of cells to consider as the source area</li><li>maxPixels: (_integer_) The maximum number of cells to consider as the source area</li><li>percPixels: (_float_) The number of cells to consider as the source area is calculated as percentage of the total source area for each streamline</li></ul>| 
+|PixelRadius|integer| The default value is 0 which means that the loading function is taken directly from the pixel that intersects with the exit point of the streamline. Setting that to 1, the simulation will also use the average loading including the 8 surrounding pixels. Every increment of this value adds a layer of pixels. The simulation runtime increases exponentially with this number. Each pixel is 0.25 ha. Setting this to 1 will use the loading from an area of 2.25 ha, while for 2 the contributing area becomes 6.25 ha 
+|DebugID| String| If this is present in the input message then the simulation prints 4 files with the following names <ul><li> DebugID_urf.dat with the all the urfs expanded </li><li>DebugID_lf_dat with all the loading functions</li><li>maxPixels:DebugID_btc.dat with the streamline breakthrough curves</li><li>DebugID_well_btc with the averaged well btcs.</li></ul> Printing all the files is time consuming while the urf, lf and btc files tend to be very large for areas with many wells. __This should be used for debug purposes only and for small regions__
+|ENDofMSG|String| This is a keyword that when found indicates that the message has been read in a correct way|. 
+
+
+# Tables
+## Flow Scenarios
+|Flow scenario| Description |
 |--|---|
-|C2VsimRun01Ref6 | Simulation based on C2Vsim average flow conditions. Each basin has been averaged on a different period |
-|CVHMRun01| Simulation based on C2Vsim average flow conditions. Each basin has been averaged on a different period |
+|C2VSIM_II_01 | Simulation based on C2Vsim average flow conditions. Each basin has been averaged on a different period |
 
-# __loadScen__ 
-[string] This is a keyword from the following list:
 
-|N Loading scenarios | Description |
+## Nitrate Loading Scenarios 
+|N Loading scenario | Description |
 |--|---|
 |GNLM | The N loading is based on [GNLM](https://ucd-cws.github.io/nitrates/maps/) historic and future predictions. It covers a period between 1945 - 2050 with 15 years increments |
 |SWAT1 | Concentrations history (1990 - 2015) based on _Baseline_|
 |SWAT2 | Concentrations history (1990 - 2015) based on _High Fertilization_|
 |SWAT3 | Concentrations history (1990 - 2015) based on _High Irrigation_|
 |SWAT4 | Concentrations history (1990 - 2015) based on _High Irrigation and High Fertilization_|
-Eventually the SWAT scenarios will use a mixed of GNLM and SWAT loading. At the moment the SWAT period 1990-2015 is repeated during the simulation.
 
-# __unsatScen__
-[string] The unsaturated scenario name. Valid options are
 
-| Unsaturated scenarios | Description |
+## Unsaturated Scenarios
+| Unsaturated scenario | Description |
 |--|--|
+|none|Assumes instantaneous transport through the zone|
 |C2VSIM_SPRING_2000 | Depth and recharge for spring 2000. This corresponds to slow travel times |
 |C2VSIM_SPRING_2015 | Depth and recharge for spring 2015. This corresponds to fast travel times |
 
-For any other non valid option the Unsaturated travel is disabled
 
-# __unsatWC__ 
-[float] This is the unsaturated mobile water content coefficient. This is a multiplier coefficient to the Depth/Recharge value. 
 
-# __bMap__ 
-[string] The name of the background map. This should be one of the following values:
 
+## Background Maps 
 |Background map keys | Description |
 |--|---|
 |CentralValley | This is the entire Central Valley |
@@ -56,31 +82,18 @@ For any other non valid option the Unsaturated travel is disabled
 |Townships | The CV is divided into 703 townships|
 |Subregions | The CV is divided into 21 subregions named as _Subregions_|
 
-# __Nregions__ 
-[integer string1 string2,...,stringN] This is the number of subregions to consider during the simulation. This number is followed by `Nregions` names of the regions. Therefore the format should look like the following:
 
-1 CentralValley (If the user has selected _CentralValley_ as background map)
+## Regions
+|Keyword| Description|
+|--|---|
+|CentralValley| has only one option which is  `CentralValley`|
+|Basins| is divided into `SacramentoValley`, `SanJoaquinValley` and `TulareLakeBasin`.|
+|Counties| The list of counties can be found in the shapefile _counties_simple_ under the field _name_. The names in the field name contain spaces, which have to be stripped.|
+|B118| The list of B118 can be found in the shapefile _B118_simple_ under the field _Basin_Subb_. The names have a format similar to 5-22.13, 2-31 etc. The dashes and dots have to be replaced by `_` For example the above codes will be converted to 5_22_13, 2_31 etc.|
+Townships| The list of Townships can be found in the shapefile _CVHM_Townships_3310_simplified_ under the field _CO_MTR_.|
+|Subregions| The C2Vsim subregions take their names by appending to the word `Subregion` the _IRGE_ field of the shapefile _C2Vsim_Subregions_3310_.|
 
-2 SanJoaquinValley TulareLakeBasin (if the user has selected _Basins_ as background map)
-
-4 Subregion2 Subregion17 Subregion12 Subregion8 (if the user has selected _Subregions_ as background map)
-
-## Codes for Regions
-
-1. _CentralValley_: has only one option which is  `CentralValley`
-
-2. _Basins_: is divided into `SacramentoValley`, `SanJoaquinValley` and `TulareLakeBasin`
-
-3. _Counties_: The list of counties can be found in the shapefile _counties_simple_ under the field _name_. The names in the field name containts spaces, which have to be stripped.
-
-4. _B118_: The list of B118 can be found in the shapefile _B118_simple_ under the field _Basin_Subb_. The names have a format similar to 5-22.13, 2-31 etc. The dashes and dots have to be replaced by `_` For example the above codes will be converted to 5_22_13, 2_31 etc
-
-5. _Townships_: The list of Townships can be found in the shapefile _CVHM_Townships_3310_simplified_ under the field _CO_MTR_.
-
-6. _Subregions_: The C2Vsim subregions take their names by appending to the word `Subregion` the _IRGE_ field of the shapefile _C2Vsim_Subregions_3310_.
-
-# __Ncrops__ 
-[integer, integer1 float1, integer2 float2,...,integerN floatN] The first integer is the number of crops to select for loading reduction. Then `Ncrops` pair of [int float] values which correspond to crop ids reduction percent. 
+## Crop Options 
 
 `-9` is a special crop id, which means global crop reduction. For example, if the input line is
 
@@ -96,49 +109,6 @@ For the GNLM the list of crops is identical to the one used in the LanduseTable_
 
 For the SWAT the codes the crop IDs are in the SWAT_LULC.csv under the Local folder of the repository. Valid ID codes are 1-57
 
-At some point the crops codes will be identical for all loading scenarios.
 
-# SourceArea
-[integer, integer, integer, float]. After the keyword 4 numbers are expected
-* Npixels: The number of cells to consider as the source area
-* minPixels : The minimum number of cells to consider as the source area
-* maxPixels : The maximum number of cells to consider as the source area
-* percPixels: : The number of cells to consider as the source area is calculated as percentage of the total source area for each streamline
 
-## __PixelRadius__ 
-[Disabled] This is an integer with default value equal to 0. Zero means that the loading function is taken directly from the pixel that intesects with the exit point of the streamline. Setting that to 1, the simulation will also use the average loading including the 8 surrounding pixels. Every increment of this value adds a layer of pixels. The simulation runtime increases exponentially with this number. Each pixel is 0.25 ha. Setting this to 1 will use the loading from an area of 2.25 ha, while for 2 the contributing area becomes 6.25 ha 
 
-Set any of the above parameters to -9 to deactivate them.
-
-# Methods to narrow the simulation ranges
-The input message allows to narrow the simulation using any combination of the following methods:
-## __RadSelect__ 
-After the keyword 3 floating numbers are expected </br>
-`cx`, `cy`, `radius`. The coordinates must be given in the 3310 coordinate system and the radius in m.
-The simulation will use only wells that are closer than `radius` from the center (`cx`, `cy`).
-
-## __RectSelect__ 
-After the keyword 4 floating numbers are expected. </br> 
-`xmin`, `ymin`, `xmax`, `ymax`. The simulation will include the wells inside the rectangle defined by the two points (`xmin`,`ymin`) and (`xmax`, `ymax`)
-
-## __DepthRange__ 
-After the keyword 2 floats are expected.</br>
-`Dmin`, `Dmax`. The simulation will include the wells that the depth is greater that `Dmin` and less that `Dmax`.
-
-## __ScreenLenRange__ 
-After the keyword 2 floats are expected.</br>
-`SLmin`, `SLmax`. The simulation will include the wells that their screen length is greater that `SLmin` and less that `SLmax`.
-
-# __DebugID__ 
-[string optional] If this is present in the input message then the simulation prints 4 files with the following names 
-- DebugID_urf.dat with the all the urfs expanded
-- DebugID_lf_dat with all the loading functions
-- DebugID_btc.dat with the streamline breakthrough curves
-- DebugID_well_btc with the averaged well btcs.
-    
-Printing all the files is time consuming while the urf, lf and btc files tend to be very large for areas with many wells. 
-
-__This should be used for debug purposes only__
-
-# __ENDofMSG__ 
-This is a keyword that when found indicates that the message has been read in a correct way.
