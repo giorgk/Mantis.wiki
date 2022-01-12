@@ -33,7 +33,7 @@ The following four options can be used to modify further the spatial selection o
 |loadSubScen|String| If the loading scenario `loadScen` is of type `RASTER` and it is loaded during initialization then this is the sub Scenario name. For the [RASTER example of NO3 data](https://github.com/giorgk/Mantis/wiki/Initialization-Data#data) valid loadSubScen names would be `test100`, `test50`.|
 |modifierName| String| If the `loadScen` is of type raster then it is possible to use another raster to modify the original raster. This is the name of the file with the new raster. It has to be in hdf5 format.
 |modifierType| String| This is used only when a modifier is supplied. There are two available modifiers the `Replace` and `Multiply`.|
-|isLoadConc| Integer| <ul><li> 1 if the loading is in `mg/l` </li><li>0 if the loading is in ``kg/ha/year`</li></ul>|
+|isLoadConc| Integer| <ul><li> 1 if the loading is in `mg/l` </li><li>0 if the loading is in `kg/ha/year`</li></ul>|
 |Ncrops|Mixed|[integer, integer1 float1, integer2 float2,...,integerN floatN] The first integer is the number of crops to select for loading reduction. Then `Ncrops` pair of [int float] values which correspond to crop ids reduction percent.| 
 
 # Miscellaneous options
