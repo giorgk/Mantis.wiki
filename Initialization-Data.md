@@ -70,7 +70,8 @@ fclose(fid);
 
 # Data
 The Data section provides the input files of the main data
-* __MAPS__ : This is a file which contains all the background maps.
+### __MAPS__
+This is a file which contains all the background maps.
 The format of the file is as follows:
 ```
 Nbmaps
@@ -82,27 +83,27 @@ RegionNameNregions
 (repeat Nbmaps)
 ```
 
-* __NO3__ a filename that contains a list of loading scenarios.
+### __NO3__ 
+This is a filename that contains a list of loading scenarios.
 
 Each line in the file describes an N loading scenario as follows
-
-[TYPE] [NAME] [filename]
-
+```
+TYPE NAME UNIT filename
+```
 where 
 
-[TYPE] is one of the `GNLM`, `SWAT` or `RASTER` flags.
+* TYPE:  is one of the `GNLM`, `SWAT` or `RASTER` flags.
+* NAME: is a descriptive name of the loading scenario that should not have any spaces or symbols. This name it is used in the incoming message in the `loadScen` variable.
+* UNIT: is either `CONC` or `MASS`, depending the type of loading. If the Type is `MASS` then it is converted to concentration during the simulation.
+* filename: is the name along with the path
 
-[NAME] is a descriptive name of the loading scenario that should not have any spaces or symbols. This name it is used in the incoming message in the `loadScen` variable.
-
-[filename] is the path  where the data live. e.g
-
-GNLM GNLM MantisData/GNLM_LU_NGW.dat
-
-SWAT SWAT1 MantisData/SWAT_LOADING_SCEN_1.dat
-
-SWAT SWAT2 MantisData/SWAT_LOADING_SCEN_2.dat
-
-RASTER BASELOAD ../../path/to/baseload.h5
+For example
+```
+GNLM GNLM MASS MantisData/GNLM_LU_NGW.dat
+SWAT SWAT1 CONC MantisData/SWAT_LOADING_SCEN_1.dat
+SWAT SWAT2 CONC MantisData/SWAT_LOADING_SCEN_2.dat
+RASTER TESTLOAD CONC ../../path/to/test01Load.h5
+```
 
 The following snippet shows how to prepare a `RASTER` N loading type.
 ```
@@ -115,14 +116,16 @@ h5write('test01Load.h5', '/Names', {'test100', 'test50'});
 
 If the line starts with ```#``` then it is ignored. This is a way to comment lines.
 
-* __WELLS__ A file that lists the files (one in each row) that contain the wells for each flow scenario.</br>
+### __WELLS__
+A file that lists the files (one in each row) that contain the wells for each flow scenario.</br>
 Each well file has the following format:
 ```
 Nwells ScenarioName
 Eid X Y D S Q R A name1 name2 ...nameNbmaps 
 ```
 where `Eid` is the well id, `X,Y,D,S,Q` are the coordinates, depth, screen length and pumping rate of the well. `R` and `A` are the ratio and angle of the source area and names are the background map region names that the well belongs to. 
-* __URFS__ A file that lists the files (one in each row) that contain the URFS for each flow scenario.</br>
+### __URFS__ 
+A file that lists the files (one in each row) that contain the URFS for each flow scenario.</br>
 Each urf file has the following format
 ```
 nurfs ScenarioName LGNRM
@@ -130,8 +133,11 @@ Eid Sid ROW COL InRiver m s w Npxl
 ```
 where `Eid` and `Sid` are the well and streamline ids, `ROW COL` are the cell indices where this streamline exits the domain, `m s` are the mean and standard deviation parameter and `w` is the weight. `Npxl` is an approximation of the source area in cells for the streamline.
 
-* __UNSAT__ A file that contains the values of `Depth/Recharge`. 
-* __RCH__ A file the contains the recharge values
+### __UNSAT__ 
+A file that contains the values of `Depth/Recharge`. 
+
+### __RCH__ 
+A file the contains the recharge values
 Both `UNSAT` and `RCH` have the same format.
 ```
 N
@@ -159,13 +165,19 @@ h5write(fullfile('MantisData', 'RCH_mapsII.h5'), '/Names', {'C2VSIM_II_01'});
 Note that the recharge has to be multiplied by 365000. This is used to improve the printed accuracy. Mantis always divide the recharge by this number.  
 
 
-* __Path__ (Experimental! It's better not to use this) If the path is not empty then all the input files will be relative to this path
+### __Path__ 
+(Experimental! It's better not to use this) If the path is not empty then all the input files will be relative to this path
 
 # ServerOptions
 Options specific to server
-* __PORT__ The port number
-* __NTHREADS__ The number of threads.
-* __Prefix__ This is used as a prefix if ```DebugID``` is provided in the input scenario. It will use this prefix for the various files that are printed.
+### __PORT__ 
+The port number
+
+### __NTHREADS__ 
+The number of threads.
+
+### __Prefix__ 
+This is used as a prefix if ```DebugID``` is provided in the input scenario. It will use this prefix for the various files that are printed.
 
 
  
