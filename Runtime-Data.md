@@ -8,13 +8,13 @@ The keywords have to use the exact lower Capital case as it appears on the list 
 |endSimYear| Integer | The simulation always starts at 1945 and continues up to this year. The value has to be greater than 1945. At the moment, there is an upper hardcoded limit of 2500. Yet if the end year is less than 2020 or greater than 2500 it gets reset to 2100.|
 |startRed| Integer YYYY| The year to start the reduction applications. This should be always between 1945 and `endSimYear`. If not it gets reset to 2020.|
 |endRed| Integer YYYY|The year to fully implement the reduction application rates. This should always be between `startRed+1` and `endSimYear`. If not it gets reset to `startRed` + 1.
-|flowScen| String | The name of the flow scenario to use in the simulation. The list of the [flow scenario table]() shows the current valid entries.|    
-|unsatScen| String | The unsaturated scenario name. Valid options are given in the [unsaturated scenarios table]().|
+|flowScen| String | The name of the flow scenario to use in the simulation. The list of the [flow scenario table](#flow-scenarios) shows the current valid entries.|    
+|unsatScen| String | The unsaturated scenario name. Valid options are given in the [unsaturated scenarios table](#unsaturated-scenarios).|
 |wellType|String| The types of wells to simulate. Valid options are: <ul><li> `VI` Virtual Irrigation and Public supply wells </li><li>`VD` Virtual Domestic wells </li><li>`VM` Virtual Monitoring wells</li></ul>
 |unsatWC| Float | This is the unsaturated mobile water content coefficient. This is a multiplier coefficient to the Depth/Recharge value. A reasonable range is 0 - 0.5. |
 |rchScen|String| This is used only when `isLoadConc= 0`. If it is omitted it gets the name of the `flowScen`.|
-|bMap|String| The background map. This is one of the entries of the [Background Map table]().
-|Nregions| [integer string1 string2 </br>: stringN]| This is the number of subregions to consider during the simulation. This number is followed by `Nregions` names of the regions. Therefore, the format should look like the following: <ul><li> 1 CentralValley (If the user has selected _CentralValley_ as background map) </li><li>2 SanJoaquinValley TulareLakeBasin (if the user has selected _Basins_ as background map)</li><li>4 Subregion2 Subregion17 Subregion12 Subregion8 (if the user has selected _Subregions_ as background map)</li></ul> See also the [Regions table]()
+|bMap|String| The background map. This is one of the entries of the [Background Map table](#background-maps).
+|Nregions| [integer string1 string2 </br>: stringN]| This is the number of subregions to consider during the simulation. This number is followed by `Nregions` names of the regions. Therefore, the format should look like the following: <ul><li> 1 CentralValley (If the user has selected _CentralValley_ as background map) </li><li>2 SanJoaquinValley TulareLakeBasin (if the user has selected _Basins_ as background map)</li><li>4 Subregion2 Subregion17 Subregion12 Subregion8 (if the user has selected _Subregions_ as background map)</li></ul> See also the [Regions table](#regions)
 
 ## Modify Selection options
 The following four options can be used to modify further the spatial selection of the simulation
@@ -29,7 +29,7 @@ The following four options can be used to modify further the spatial selection o
 ## Loading Scenario Options
 |Keyword | Type |Description|
 |--|--|--|
-|loadScen| String | The name of the Loading scenario. The list of loading scenarios is given at the [Loading scenario table](). | 
+|loadScen| String | The name of the Loading scenario. The list of loading scenarios is given at the [Loading scenario table](#nitrate-loading-scenarios). | 
 |loadSubScen|String| If the loading scenario `loadScen` is of type `RASTER` and it is loaded during initialization then this is the sub Scenario name. For the [RASTER example of NO3 data](https://github.com/giorgk/Mantis/wiki/Initialization-Data#data) valid loadSubScen names would be `test100`, `test50`.|
 |modifierName| String| If the `loadScen` is of type raster then it is possible to use another raster to modify the original raster. This is the name of the file with the new raster. It has to be in hdf5 format.
 |modifierType| String| This is used only when a modifier is supplied. There are two available modifiers the `Replace` and `Multiply`.|
