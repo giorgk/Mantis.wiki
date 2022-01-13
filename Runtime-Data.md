@@ -12,7 +12,6 @@ The keywords have to use the exact lower Capital case as it appears on the list 
 |unsatScen| String | The unsaturated scenario name. Valid options are given in the [unsaturated scenarios table](#unsaturated-scenarios).|
 |wellType|String| The types of wells to simulate. Valid options are: <ul><li> `VI` Virtual Irrigation and Public supply wells </li><li>`VD` Virtual Domestic wells </li><li>`VM` Virtual Monitoring wells</li></ul>
 |unsatWC| Float | This is the unsaturated mobile water content coefficient. This is a multiplier coefficient to the Depth/Recharge value. A reasonable range is 0 - 0.5. |
-|rchScen|String| This is used only when `isLoadConc= 0`. If it is omitted it gets the name of the `flowScen`.|
 |bMap|String| The background map. This is one of the entries of the [Background Map table](#background-maps).
 |Nregions| [integer string1 string2 </br>: stringN]| This is the number of subregions to consider during the simulation. This number is followed by `Nregions` names of the regions. Therefore, the format should look like the following: <ul><li> 1 CentralValley (If the user has selected _CentralValley_ as background map) </li><li>2 SanJoaquinValley TulareLakeBasin (if the user has selected _Basins_ as background map)</li><li>4 Subregion2 Subregion17 Subregion12 Subregion8 (if the user has selected _Subregions_ as background map)</li></ul> See also the [Regions table](#regions)
 
@@ -33,7 +32,7 @@ The following four options can be used to modify further the spatial selection o
 |loadSubScen|String| If the loading scenario `loadScen` is of type `RASTER` and it is loaded during initialization then this is the sub Scenario name. For the [RASTER example of NO3 data](https://github.com/giorgk/Mantis/wiki/Initialization-Data#data) valid loadSubScen names would be `test100`, `test50`.|
 |modifierName| String| If the `loadScen` is of type raster then it is possible to use another raster to modify the original raster. This is the name of the file with the new raster. It has to be in hdf5 format.
 |modifierType| String| This is used only when a modifier is supplied. There are two available modifiers the `Replace` and `Multiply`.|
-|isLoadConc| Integer| <ul><li> 1 if the loading is in `mg/l` </li><li>0 if the loading is in `kg/ha/year`</li></ul>|
+|modifierUnit| Integer| <ul><li> `CONC` if the loading is in `mg/l` </li><li> `MASS` if the loading is in `kg/ha/year`</li></ul> If the modifierType is set to Multiply then the units are disregarded.|
 |Ncrops|Mixed|[integer, integer1 float1, integer2 float2,...,integerN floatN] The first integer is the number of crops to select for loading reduction. Then `Ncrops` pair of [int float] values which correspond to crop ids reduction percent.| 
 
 # Miscellaneous options
@@ -53,13 +52,13 @@ The following four options can be used to modify further the spatial selection o
 
 
 ## Nitrate Loading Scenarios 
-|N Loading scenario | Description |
-|--|---|
-|GNLM | The N loading is based on [GNLM](https://ucd-cws.github.io/nitrates/maps/) historic and future predictions. It covers a period between 1945 - 2050 with 15 years increments |
-|SWAT1 | Concentrations history (1990 - 2015) based on _Baseline_|
-|SWAT2 | Concentrations history (1990 - 2015) based on _High Fertilization_|
-|SWAT3 | Concentrations history (1990 - 2015) based on _High Irrigation_|
-|SWAT4 | Concentrations history (1990 - 2015) based on _High Irrigation and High Fertilization_|
+|N Loading scenario | Unit | Description |
+|--|--|--|
+|GNLM |MASS | The N loading is based on [GNLM](https://ucd-cws.github.io/nitrates/maps/) historic and future predictions. It covers a period between 1945 - 2050 with 15 years increments |
+|SWAT1 | CONC | Concentrations history (1990 - 2015) based on _Baseline_|
+|SWAT2 | CONC | Concentrations history (1990 - 2015) based on _High Fertilization_|
+|SWAT3 | CONC | Concentrations history (1990 - 2015) based on _High Irrigation_|
+|SWAT4 | CONC | Concentrations history (1990 - 2015) based on _High Irrigation and High Fertilization_|
 
 
 ## Unsaturated Scenarios
