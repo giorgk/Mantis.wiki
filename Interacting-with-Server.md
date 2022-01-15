@@ -1,5 +1,8 @@
 To make the interaction with the server easier we provided a minimal API and one can run scenarios from Matlab.
 Doing something similar in R is also straightforward and will be implemented in the future.
+# R
+See [here](https://github.com/giorgk/Mantis/blob/master/RmantisAPI/Examples.R)
+
 # Matlab
 The required Matlab functions are available as part of the [gwtools](https://github.com/UCD-GW-Nitrate/gwtools) repository.
 
