@@ -25,7 +25,7 @@ ROW COL
 or an HDF dataset with name `Raster` which contains a 2D array with -1 for the inactive areas and the linear indices for the active areas
 
 ## Example code
-Here is an example code how to prepare the raster for Central Valley. Since we are using the same raster as in other application first we are going to load a few data from the [GNLM repository]()
+Here is an example code how to prepare the raster for Central Valley. Since we are using the same raster as in other application first we are going to load a few data from the [GNLM repository](https://github.com/ucd-cws/nitrates-cv/)
 ```
 gnlm_years = 1945:15:2050;
 for ii = 1:5
@@ -70,7 +70,7 @@ fclose(fid);
 
 # Data
 The Data section provides the input files of the main data
-### __MAPS__
+## __MAPS__
 This is a file which contains all the background maps.
 The format of the file is as follows:
 ```
@@ -83,8 +83,8 @@ RegionNameNregions
 (repeat Nbmaps)
 ```
 
-### __NO3__ 
-This is a filename that contains a list of loading scenarios.
+## __NO3__ 
+This is a filename that contains a list of the loading scenarios.
 
 Each line in the file describes an N loading scenario as follows
 ```
@@ -94,16 +94,50 @@ where
 
 * TYPE:  is one of the `GNLM`, `SWAT` or `RASTER` flags.
 * NAME: is a descriptive name of the loading scenario that should not have any spaces or symbols. This name it is used in the incoming message in the `loadScen` variable.
-* UNIT: is either `CONC` or `MASS`, depending the type of loading. If the Type is `MASS` then it is converted to concentration during the simulation.
+* UNIT: is either `CONC` or `MASS`, depending the type of loading. If the type is `MASS` then it is converted to concentration during the simulation.
 * filename: is the name along with the path
 
 For example
 ```
-GNLM GNLM MASS MantisData/GNLM_LU_NGW.dat
-SWAT SWAT1 CONC MantisData/SWAT_LOADING_SCEN_1.dat
-SWAT SWAT2 CONC MantisData/SWAT_LOADING_SCEN_2.dat
+GNLM GNLM MASS MantisData/GNLM_LU_NGW
+SWAT SWAT1 CONC MantisData/SWAT_LOADING_SCEN_1
+SWAT SWAT2 CONC MantisData/SWAT_LOADING_SCEN_2.h5
 RASTER TESTLOAD CONC ../../path/to/test01Load.h5
 ```
+If the line starts with ```#``` then it is ignored. This is a way to comment lines.
+
+### GNLM
+The [GNLM loading](https://github.com/ucd-cws/nitrates-cv/) estimates the nitrate loading from 1945 to 2050 with 15 years increment ([see the map](https://giorgk.users.earthengine.app/view/no3load)). Besides the loading the land use is also changing at the same intervals until 2005. After that the land use remains constant.
+There are two option for preparing the input files ASCII and HDF5
+* ASCII </br>
+For the ASCII option two files are required
+    - #######.idxlu </br> The format of the idxlu file is the following
+    ```
+    Npixels Ndata
+    id LU1 LU2 LU3 ...
+    :
+    ```
+    where `Npixels` is the number of rows in the file which should be identical with the `Ncells` of the CV_Raster and `Ndata` is the number of columns which is equal to the land use changes + 1. The `id` is the row of the `.nload`. The `LU1, LU2` etc are the land use codes for the years 1945:15:2005.    
+    - #######.nload </br> The format of the nload file is
+    ```
+    Nrows Ndata
+    N1 N2 N3 ...
+    ```   
+    where `Nrows` is the number of rows of the file and `Ndata` is the number of columns. `N1 N2` are the loading values.</br>
+    To calculate the loading of a streamline we start from the I,J cell that the streamline gets its loading. The I,J cell is converted to linear index _lidx_ with the help of CV_RASTER which points to the _lidx_<sup>th</sup> row of the idxlu table. Using the id of the  _lidx_<sup>th</sup> row we read the nitrate time series from the  _id_<sup>th</sup> row of the nload file. The reduction of loading is based on the year and the crop type of the idxlu table. </br> The filename for the ASCII option should be given without the suffixes .idxlu and .nload.
+
+
+* HDF5 </br>
+The HDF5 format includes the data of the two files into one as different data sets. In particular three data sets are expected
+    - LU which contains the `LU1 LU12 ...` values without the `id`
+    - Nidx which containts the id only
+    - NLoad contains the `N1 N2 N3 ...` data
+
+### SWAT
+The SWAT type is identical to GNLM in terms of file organization. The difference is that SWAT has only one `LU` value and 25 `N` yearly values which are repeated for the past and future years.
+
+### RASTER type
+The RASTER type allows to setup unique loading values at each cell of the CV Raster which remain constant over the entire simulation.
 
 The following snippet shows how to prepare a `RASTER` N loading type.
 ```
@@ -114,9 +148,7 @@ h5create('test01Load.h5','/Names',2, 'Datatype','string');
 h5write('test01Load.h5', '/Names', {'test100', 'test50'});
 ```
 
-If the line starts with ```#``` then it is ignored. This is a way to comment lines.
-
-### __WELLS__
+## __WELLS__
 A file that lists the files (one in each row) that contain the wells for each flow scenario.</br>
 Each well file has the following format:
 ```
@@ -125,7 +157,7 @@ Eid X Y D S Q R A name1 name2 ...nameNbmaps
 ```
 where `Nwells` is the number of the wells in this set `ScenarioName` is the well scenario name. This name has the format `flowScen_wellType` and `CalcSourceArea` is set to 1 if Mantis should calculate the source area for each streamline. In that case the `R` and `A` should be valid entries.</br>
 `Eid` is the well id, `X,Y,D,S,Q` are the coordinates, depth, screen length and pumping rate of the well. `R` and `A` are the ratio and angle of the source area and names are the background map region names that the well belongs to. 
-### __URFS__ 
+## __URFS__ 
 A file that lists the files (one in each row) that contain the URFS for each flow scenario.</br>
 Each urf file has the following format
 ```
@@ -134,10 +166,10 @@ Eid Sid ROW COL InRiver m s w Npxl
 ```
 where `Eid` and `Sid` are the well and streamline ids, `ROW COL` are the cell indices where this streamline exits the domain, `m s` are the mean and standard deviation parameter and `w` is the weight. `Npxl` is an approximation of the source area in cells for the streamline.
 
-### __UNSAT__ 
+## __UNSAT__ 
 A file that contains the values of `Depth/Recharge`. 
 
-### __RCH__ 
+## __RCH__ 
 A file the contains the recharge values. The units of recharge have to be `mm/year`</br>
 Both `UNSAT` and `RCH` have the same format.
 ```
@@ -166,18 +198,18 @@ h5write(fullfile('MantisData', 'RCH_mapsII.h5'), '/Names', {'C2VSIM_II_01'});
 Note that the recharge has to be multiplied by 365000. This is used to improve the printed accuracy. Mantis always divide the recharge by this number.  
 
 
-### __Path__ 
+## __Path__ 
 (Experimental! It's better not to use this) If the path is not empty then all the input files will be relative to this path
 
 # ServerOptions
 Options specific to server
-### __PORT__ 
+## __PORT__ 
 The port number
 
-### __NTHREADS__ 
+## __NTHREADS__ 
 The number of threads.
 
-### __Prefix__ 
+## __Prefix__ 
 This is used as a prefix if ```DebugID``` is provided in the input scenario. It will use this prefix for the various files that are printed.
 
 
