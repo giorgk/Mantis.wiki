@@ -152,10 +152,10 @@ h5write('test01Load.h5', '/Names', {'test100', 'test50'});
 A file that lists the files (one in each row) that contain the wells for each flow scenario.</br>
 Each well file has the following format:
 ```
-Nwells ScenarioName CalcSourceArea
+Nwells ScenarioName CalcSourceArea recharge
 Eid X Y D S Q R A name1 name2 ...nameNbmaps 
 ```
-where `Nwells` is the number of the wells in this set `ScenarioName` is the well scenario name. This name has the format `flowScen_wellType` and `CalcSourceArea` is set to 1 if Mantis should calculate the source area for each streamline. In that case the `R` and `A` should be valid entries.</br>
+where `Nwells` is the number of the wells in this set `ScenarioName` is the well scenario name. This name has the format `flowScen_wellType` and `CalcSourceArea` is set to 1 if Mantis should calculate the source area for each streamline. In that case the `R` and `A` should be valid entries. `recharge` is the recharge map to use during the source area computation. The `recharge` should be present even if `CalcSourceArea = 0`. </br>
 `Eid` is the well id, `X,Y,D,S,Q` are the coordinates, depth, screen length and pumping rate of the well. `R` and `A` are the ratio and angle of the source area and names are the background map region names that the well belongs to. 
 ## __URFS__ 
 A file that lists the files (one in each row) that contain the URFS for each flow scenario.</br>
