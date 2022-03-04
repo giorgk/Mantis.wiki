@@ -9,8 +9,8 @@ While the file can have any extension we use the *.ini extension because the for
 The configuration options are divided into sections:</br>
 The section names are enclosed in square brackets
 
-# CV_Raster
-The simulated domain is discretized into a raster where all the information is aggregated to. The following is a list of options to describe the rasterization of the domain:
+# [CV_Raster]
+The simulated domain is discretized into a raster where all the information is aggregated to. The following is a list of options that describe the rasterization of the domain:
 
 * __Ncells__ : is the total number of active pixels of the domain.
 * __Nrows__ : is the number of rows of the raster
@@ -55,7 +55,7 @@ Write a raster with the active indices positions
 CVpixel_pos = zeros(size(CVpixels));
 CVpixel_pos(CVpixels_lin_ind) = [1:length(CVpixels_lin_ind)]';
 ```
-Write the active raster indices to HDF5 format. Here we print the entire 2D raster maps
+Write the active raster indices to HDF5 format. Here we print the entire 2D raster map
 ```
 h5create('CVraster.h5','/Raster',[size(CVpixel_pos,1) size(CVpixel_pos,2)], 'Datatype','int32');
 h5write('CVraster.h5','/Raster', (CVpixel_pos-1));
@@ -68,10 +68,11 @@ fclose(fid);
 ```
 
 
-# Data
+# [Data]
 The Data section provides the input files of the main data
 ## __MAPS__
-This is a file which contains all the background maps.
+This is a file which contains all the background maps. 
+This file contains only the names of the background maps and subregions not the actual geometry.
 The format of the file is as follows:
 ```
 Nbmaps
@@ -92,9 +93,9 @@ TYPE NAME UNIT filename
 ```
 where 
 
-* TYPE:  is one of the `GNLM`, `SWAT` or `RASTER` flags.
+* TYPE:  is one of the `GNLM`, `SWAT` or `RASTER` keywords.
 * NAME: is a descriptive name of the loading scenario that should not have any spaces or symbols. This name it is used in the incoming message in the `loadScen` variable.
-* UNIT: is either `CONC` or `MASS`, depending the type of loading. If the type is `MASS` then it is converted to concentration during the simulation.
+* UNIT: is either `CONC` or `MASS`, depending the type of loading. If the type is `MASS` then it is converted to concentration during the simulation. The units are `mg/l` for `CONC` and `kg/ha/year` for `MASS`. 
 * filename: is the name along with the path
 
 For example
@@ -104,11 +105,11 @@ SWAT SWAT1 CONC MantisData/SWAT_LOADING_SCEN_1
 SWAT SWAT2 CONC MantisData/SWAT_LOADING_SCEN_2.h5
 RASTER TESTLOAD CONC ../../path/to/test01Load.h5
 ```
-If the line starts with ```#``` then it is ignored. This is a way to comment lines.
+If the line starts with `#` then it is ignored. This is a way to comment lines.
 
 ### GNLM
 The [GNLM loading](https://github.com/ucd-cws/nitrates-cv/) estimates the nitrate loading from 1945 to 2050 with 15 years increment ([see the map](https://giorgk.users.earthengine.app/view/no3load)). Besides the loading the land use is also changing at the same intervals until 2005. After that the land use remains constant.
-There are two option for preparing the input files ASCII and HDF5
+There are two option for preparing the input files: ASCII and HDF5
 * ASCII </br>
 For the ASCII option two files are required
     - #######.idxlu </br> The format of the idxlu file is the following
@@ -129,14 +130,14 @@ For the ASCII option two files are required
 
 * HDF5 </br>
 The HDF5 format includes the data of the two files into one as different data sets. In particular three data sets are expected
-    - LU which contains the `LU1 LU12 ...` values without the `id`
-    - Nidx which containts the id only
-    - NLoad contains the `N1 N2 N3 ...` data
+    - **LU** which contains the `LU1 LU12 ...` values without the `id`
+    - **Nidx** which containts the id only
+    - **NLoad** contains the `N1 N2 N3 ...` data
 
 ### SWAT
 The SWAT type is identical to GNLM in terms of file organization. The difference is that SWAT has only one `LU` value and 25 `N` yearly values which are repeated for the past and future years.
 
-### RASTER type
+### RASTER
 The RASTER type allows to setup unique loading values at each cell of the CV Raster which remain constant over the entire simulation.
 
 The following snippet shows how to prepare a `RASTER` N loading type.
@@ -155,7 +156,7 @@ Each well file has the following format:
 Nwells ScenarioName CalcSourceArea recharge
 Eid X Y D S Q R A name1 name2 ...nameNbmaps 
 ```
-where `Nwells` is the number of the wells in this set `ScenarioName` is the well scenario name. This name has the format `flowScen_wellType` and `CalcSourceArea` is set to 1 if Mantis should calculate the source area for each streamline. In that case the `R` and `A` should be valid entries. `recharge` is the recharge map to use during the source area computation. The `recharge` should be present even if `CalcSourceArea = 0`. </br>
+where `Nwells` is the number of the wells in this set `ScenarioName` is the well scenario name. This name has the format `flowScen_wellType` and `CalcSourceArea` is set to 1 if Mantis should calculate the source area for each streamline. In that case the `R` and `A` should be valid entries. `recharge` is the recharge map to use during the source area computation. The `recharge` should be present even if `CalcSourceArea = 0` but it is not used. </br>
 `Eid` is the well id, `X,Y,D,S,Q` are the coordinates, depth, screen length and pumping rate of the well. `R` and `A` are the ratio and angle of the source area and names are the background map region names that the well belongs to. 
 ## __URFS__ 
 A file that lists the files (one in each row) that contain the URFS for each flow scenario.</br>
@@ -167,7 +168,7 @@ Eid Sid ROW COL InRiver m s w Npxl
 where `Eid` and `Sid` are the well and streamline ids, `ROW COL` are the cell indices where this streamline exits the domain, `m s` are the mean and standard deviation parameter and `w` is the weight. `Npxl` is an approximation of the source area in cells for the streamline.
 
 ## __UNSAT__ 
-A file that contains the values of `Depth/Recharge`. 
+A file that contains the values of `Depth/Recharge`. The format is identical to RCH file that follows.
 
 ## __RCH__ 
 A file the contains the recharge values. The units of recharge have to be `mm/year`</br>
@@ -195,21 +196,38 @@ h5write(fullfile('MantisData', 'RCH_mapsII.h5'), '/Data', [RCH_linear]);
 h5create(fullfile('MantisData', 'RCH_mapsII.h5'),'/Names',1, 'Datatype','string');
 h5write(fullfile('MantisData', 'RCH_mapsII.h5'), '/Names', {'C2VSIM_II_01'});
 ```
-Note that the recharge has to be multiplied by 365000. This is used to improve the printed accuracy. Mantis always divide the recharge by this number.  
+Note that the recharge has to be multiplied by 365000. This is used to convert the m/day values of the tif file to mm/year.  
 
+## RFURF
+RFURF stands for Region and Flow specific unit response functions. The URFs of the previous sets can be sliced into different sets at run time. The region/flow specific URFs correspond to a particular region and cannot be grouped in a different way. These are used only for the Virtual monitoring wells and they are grouped into Townships. The format of the files is the following
+```
+Nameset1 N
+file1
+:
+fileN
+Nameset2 N1
+file1
+:
+fileN1
+:
+```
+where `Nameset` is the representative name of the set and `N` is the number of files that contain the data for that set followed by a list of files with the data
+
+The data have to be in HDF5 format and contain 4 datasets 
+* **EID** A table with the entity (virtual well) ids.
+* **EXY** A table with the x,y coordinates of the virtual wells
+* **SEIJR** A table with 4 columns Eid, urfI, urfJ, Riv, where Eid is the entity id with values from the EID dataset, urfI urfJ are the row and column of the starting point of the streamline and Riv is 1 if the starting point is from a stream.
+* **SMSWD** A table with 4 columns Mean, Std, Weight, Depth.
 
 ## __Path__ 
-(Experimental! It's better not to use this) If the path is not empty then all the input files will be relative to this path
+:warning: Experimental! It's better not to use this. </br> If the path is not empty then all the input files will be relative to this path.
 
-# ServerOptions
+# [ServerOptions]
 Options specific to server
-## __PORT__ 
-The port number
-
-## __NTHREADS__ 
-The number of threads.
-
-## __Prefix__ 
+* __PORT__ is the port number
+* __NTHREADS__  is the number of threads.
+* __RFmem__ controls for how long the RFURF data will remain into the memory.
+* __Prefix__ 
 This is used as a prefix if ```DebugID``` is provided in the input scenario. It will use this prefix for the various files that are printed.
 
 
