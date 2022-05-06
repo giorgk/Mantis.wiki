@@ -198,7 +198,7 @@ h5write(fullfile('MantisData', 'RCH_mapsII.h5'), '/Names', {'C2VSIM_II_01'});
 ```
 Note that the recharge has to be multiplied by 365000. This is used to convert the m/day values of the tif file to mm/year.  
 
-## RFURF
+## __RFURF__
 RFURF stands for Region and Flow specific unit response functions. The URFs of the previous sets can be sliced into different sets at run time. The region/flow specific URFs correspond to a particular region and cannot be grouped in a different way. These are used only for the Virtual monitoring wells and they are grouped into Townships. The format of the files is the following
 ```
 Nameset1 N
@@ -220,13 +220,19 @@ The data have to be in HDF5 format and contain 4 datasets
 * **SMSWD** A table with 4 columns Mean, Std, Weight, Depth.
 
 ## __Path__ 
-:warning: Experimental! It's better not to use this. </br> If the path is not empty then all the input files will be relative to this path.
+If the path is not empty then all the input files will be relative to this path. </br> 
+**The path should always contain the / or \ character** </br>
+`Path = /my/path` :arrow_right: :x: </br>
+`Path = /my/path/` or `f:\bla\bla\` :arrow_right: :+1: 
+
 
 # [ServerOptions]
 Options specific to server
 * __PORT__ is the port number
 * __NTHREADS__  is the number of threads.
 * __RFmem__ controls for how long the RFURF data will remain into the memory.
+* __logFile__ If it is not empty all the console output will be printed in this file. The `Data.Path` does not affect this file. It is better to specify the full path along with the name for better control.
+* __logClearFreq__ If `logFile` is present this specify how often the `lofFile` will be cleared.
 * __Prefix__ 
 This is used as a prefix if ```DebugID``` is provided in the input scenario. It will use this prefix for the various files that are printed.
 
