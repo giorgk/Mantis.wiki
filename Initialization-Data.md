@@ -223,7 +223,7 @@ The data have to be in HDF5 format and contain 4 datasets
 If the path is not empty then all the input files will be relative to this path. </br> 
 **The path should always contain the / or \ character** </br>
 - `Path = /my/path`  :x:
-- `Path = /my/path/` or `f:\bla\bla\`  :+1: 
+- `Path = /my/path/` or `Path = f:\bla\bla\`  :+1: 
 
 
 # [ServerOptions]
