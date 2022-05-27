@@ -229,6 +229,7 @@ If the path is not empty then all the input files will be relative to this path.
 # [ServerOptions]
 Options specific to server
 * __PORT__ is the port number
+* __IP__ is the ip address. If it is empty the ip gets the value 127.0.0.1
 * __NTHREADS__  is the number of threads.
 * __RFmem__ controls for how long the RFURF data will remain into the memory.
 * __logFile__ If it is not empty all the console output will be printed in this file. The `Data.Path` does not affect this file. It is better to specify the full path along with the name for better control.
