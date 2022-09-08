@@ -36,7 +36,7 @@ The following four options can be used to modify further the spatial selection o
 |endRed| Integer YYYY|The year to fully implement the reduction application rates. This should always be between `startRed+1` and `endSimYear`. If not it gets reset to `startRed` + 1.
 |constRed|float|This is a scalar parameter that allows to set a uniform modification of the loading across the simulated area. For GNLM and SWAT this is equivalent to setting reduction to all crops using the -9 flag. However, crop loading modifications cannot affect RASTER loading. This parameter affects all types of loading. This parameter is also influenced by the `startRed` and `endRed` values. </br> **This parameter cancels out any crop specific modification**| 
 |minRch|Float| This parameter is used when the unit of the selected loading is `MASS`. The Mass loading is converted to concentration after the loading value is divided by the respective recharge. However, in some cases the recharge maybe very small which would result unrealistically large concentrations. To avoid this situation if the recharge of the flow simulation is less that `minRecharge` then the `minRecharge` value is used. The `minRecharge` value should be set in **`mm/year`**. The default value is 10 mm/year. This is a required parameter and cannot be negative or zero.|
-|rchMap | String | For every flow scenario there is a recharge map available that is used by default. However, it is possible to use a different one by specifying a recharge map. The available maps are listed in the [recharge table](#recharge-maps)|
+|rchMap | String | For every flow scenario there is a recharge map available that is used by default. If this is empty the server assumes that the recharge map is equal to the flow scenario name without the version number. For example if the flow scenario is `C2VSIM_II_03` the recharge map gets the value `C2VSIM_II`. It is possible to use a different one by specifying a recharge map. The available maps are listed in the [recharge table](#recharge-maps)|
 |maxConc| Float | In some cases it is difficult to estimate a good value for `minRecharge`. `maxConc` it is used as an additional upper limit for the concentration loading. The units for this parameter is **`mg/l`**. By default a value of 250 `mg/l` is used. The use of negative or zero value disables this limit |
 |loadTrans|Mixed| This option allows to mix the loading between different scenarios at different times. After the keyword 3 parameters are expected <ul><li> Loading scenario Name: (_string_) This is the starting loading scenario</li><li>startMixYear: (_integer_) This is the year to start the blending of the two loading scenarios</li><li>endMixYear: (_integer_) This is the year to end the blending of the two loading scenarios</li></ul> Lets suppose that `loadScen = SWAT1` and `LoadTrans = GNLM 2005 2020`. The final loading will be `GNLM` from 1945-2005, `SWAT1` from 2020 -end of simulation and from 2006 - 2019 `GNLM*(t-1) + SWAT1*t` where `t = (year-startMixYear)/(endMixYear - startMixYear)` </br> By default the server sets this parameter to `GNLM 2005 2015`. To disable this pass `NONE 0 0`. If the `loadScen` is `GNLM` then it is more efficient to disable this option. |
 
@@ -54,7 +54,7 @@ The following four options can be used to modify further the spatial selection o
 ## Flow Scenarios
 |Flow scenario| Description |
 |--|---|
-|C2VSIM_II_02 | Simulation based on C2Vsim average flow conditions. Each basin has been averaged on a different period |
+|C2VSIM_II_03 | Simulation based on C2Vsim average flow conditions. Each basin has been averaged on a different period |
 
 
 ## Nitrate Loading Scenarios 
@@ -78,8 +78,8 @@ The following four options can be used to modify further the spatial selection o
 [link to recharge maps](https://giorgk.users.earthengine.app/view/cvhm-recharge-redistribution)
 | Recharge maps | Description |
 |--|--|
-|C2VSIM_II_02 | This corresponds to the `C2VSIM_II_02` flow scenario |
-|SWAT_II | This is the original unmodified swat recharge map  |
+|C2VSIM_II | This corresponds to the `C2VSIM_II_##` flow scenarios |
+|SWAT_II | This is the original unmodified swat recharge map |
 
 
 ## Background Maps 
