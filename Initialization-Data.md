@@ -6,7 +6,7 @@ MantisServer.exe -c config.ini
 
 While the file can have any extension we use the *.ini extension because the format of the file is similar to *.ini files and most editor know how to color the data.
 
-The configuration options are divided into sections:</br>
+The configuration options are divided into sections:<br>
 The section names are enclosed in square brackets
 
 # [CV_Raster]
@@ -110,25 +110,25 @@ If the line starts with `#` then it is ignored. This is a way to comment lines.
 ### GNLM
 The [GNLM loading](https://github.com/ucd-cws/nitrates-cv/) estimates the nitrate loading from 1945 to 2050 with 15 years increment ([see the map](https://giorgk.users.earthengine.app/view/no3load)). Besides the loading the land use is also changing at the same intervals until 2005. After that the land use remains constant.
 There are two option for preparing the input files: ASCII and HDF5
-* ASCII </br>
+* ASCII <br>
 For the ASCII option two files are required
-    - #######.idxlu </br> The format of the idxlu file is the following
+    - #######.idxlu <br> The format of the idxlu file is the following
     ```
     Npixels Ndata
     id LU1 LU2 LU3 ...
     :
     ```
     where `Npixels` is the number of rows in the file which should be identical with the `Ncells` of the CV_Raster and `Ndata` is the number of columns which is equal to the land use changes + 1. The `id` is the row of the `.nload`. The `LU1, LU2` etc are the land use codes for the years 1945:15:2005.    
-    - #######.nload </br> The format of the nload file is
+    - #######.nload <br> The format of the nload file is
     ```
     Nrows Ndata
     N1 N2 N3 ...
     ```   
-    where `Nrows` is the number of rows of the file and `Ndata` is the number of columns. `N1 N2` are the loading values.</br>
-    To calculate the loading of a streamline we start from the I,J cell that the streamline gets its loading. The I,J cell is converted to linear index _lidx_ with the help of CV_RASTER which points to the _lidx_<sup>th</sup> row of the idxlu table. Using the id of the  _lidx_<sup>th</sup> row we read the nitrate time series from the  _id_<sup>th</sup> row of the nload file. The reduction of loading is based on the year and the crop type of the idxlu table. </br> The filename for the ASCII option should be given without the suffixes .idxlu and .nload.
+    where `Nrows` is the number of rows of the file and `Ndata` is the number of columns. `N1 N2` are the loading values.<br>
+    To calculate the loading of a streamline we start from the I,J cell that the streamline gets its loading. The I,J cell is converted to linear index _lidx_ with the help of CV_RASTER which points to the _lidx_<sup>th</sup> row of the idxlu table. Using the id of the  _lidx_<sup>th</sup> row we read the nitrate time series from the  _id_<sup>th</sup> row of the nload file. The reduction of loading is based on the year and the crop type of the idxlu table. <br> The filename for the ASCII option should be given without the suffixes .idxlu and .nload.
 
 
-* HDF5 </br>
+* HDF5 <br>
 The HDF5 format includes the data of the two files into one as different data sets. In particular three data sets are expected
     - **LU** which contains the `LU1 LU12 ...` values without the `id`
     - **Nidx** which containts the id only
@@ -175,7 +175,7 @@ where `Eid` and `Sid` are the well and streamline ids, `ROW COL` are the cell in
 A file that contains the values of `Depth/Recharge`. The format is identical to RCH file that follows.
 
 ## __RCH__ 
-A file the contains the recharge values. The units of recharge have to be `mm/year`</br>
+A file the contains the recharge values. The units of recharge have to be `mm/year`<br>
 Both `UNSAT` and `RCH` have the same format.
 ```
 N
@@ -224,8 +224,8 @@ The data have to be in HDF5 format and contain 4 datasets
 * **SMSWD** A table with 4 columns Mean, Std, Weight, Depth.
 
 ## __Path__ 
-If the path is not empty then all the input files will be relative to this path. </br> 
-**The path should always contain the / or \ character** </br>
+If the path is not empty then all the input files will be relative to this path. <br> 
+**The path should always contain the / or \ character** <br>
 - `Path = /my/path`  :x:
 - `Path = /my/path/` or `Path = f:\bla\bla\`  :+1: 
 
