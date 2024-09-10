@@ -16,8 +16,6 @@ The keywords have to use the exact lower Capital case as it appears on the list 
 
 
 
-
-
 ## Modify Selection options
 The following four options can be used to modify further the spatial selection of the simulation
 |Keyword | Type |Description|
