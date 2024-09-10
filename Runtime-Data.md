@@ -2,16 +2,21 @@
 
 The keywords have to use the exact lower Capital case as it appears on the list but they can be listed in any order
 
-## General Options
+## Scenario Options
 |Keyword | Type |Description|
 |--|--|--|
+|modelArea|String| Currently the only valid entry is `CentralValley`|
+|bMap|String| The background map. This is one of the entries of the [Background Map table](#background-maps)|
+|Nregions| [integer string1 string2 </br>: </br>stringN]| This is the number of subregions to consider during the simulation. This number is followed by `Nregions` names of the regions. Therefore, the format should look like the following: <ul><li> 1 CentralValley (If the user has selected _CentralValley_ as background map) </li><li>2 SanJoaquinValley TulareLakeBasin (if the user has selected _Basins_ as background map)</li><li>4 Subregion2 Subregion17 Subregion12 Subregion8 (if the user has selected _Subregions_ as background map)</li></ul> See also the [Regions table](#regions)|
+|flowScen| String | The name of the flow scenario to use in the simulation. The list of the [flow scenario table](#flow-scenarios) shows the current valid entries.|
 |endSimYear| Integer | The simulation always starts at 1945 and continues up to this year. The value has to be greater than 1945. At the moment, there is an upper hardcoded limit of 2500. Yet if the end year is less than 2020 or greater than 2500 it gets reset to 2100.|
-|flowScen| String | The name of the flow scenario to use in the simulation. The list of the [flow scenario table](#flow-scenarios) shows the current valid entries.|    
+|wellType|String| The types of wells to simulate. Valid options are: <ul><li> `VI` Virtual Irrigation and Public supply wells </li><li>`VD` Virtual Domestic wells </li><li>`VM` Virtual Monitoring wells (**Currently unavailable**)</li></ul>|
 |unsatScen| String | The unsaturated scenario name. Valid options are given in the [unsaturated scenarios table](#unsaturated-scenarios).|
-|wellType|String| The types of wells to simulate. Valid options are: <ul><li> `VI` Virtual Irrigation and Public supply wells </li><li>`VD` Virtual Domestic wells </li><li>`VM` Virtual Monitoring wells</li></ul>
-|unsatWC| Float | This is the unsaturated mobile water content coefficient. This is a multiplier coefficient to the Depth/Recharge value. A reasonable range is 0 - 0.5. |
-|bMap|String| The background map. This is one of the entries of the [Background Map table](#background-maps).
-|Nregions| [integer string1 string2 </br>: stringN]| This is the number of subregions to consider during the simulation. This number is followed by `Nregions` names of the regions. Therefore, the format should look like the following: <ul><li> 1 CentralValley (If the user has selected _CentralValley_ as background map) </li><li>2 SanJoaquinValley TulareLakeBasin (if the user has selected _Basins_ as background map)</li><li>4 Subregion2 Subregion17 Subregion12 Subregion8 (if the user has selected _Subregions_ as background map)</li></ul> See also the [Regions table](#regions)
+|unsatWC| Float | This is the unsaturated mobile water content coefficient. This is a multiplier coefficient to the Depth/Recharge value. A reasonable range is 0 - 0.5. |    
+
+
+
+
 
 ## Modify Selection options
 The following four options can be used to modify further the spatial selection of the simulation
@@ -54,7 +59,11 @@ The following four options can be used to modify further the spatial selection o
 ## Flow Scenarios
 |Flow scenario| Description |
 |--|---|
-|C2VSIM_II_03 | Simulation based on C2Vsim average flow conditions. Each basin has been averaged on a different period |
+|C2VSIM_MAR24_Padj | Steady state simulation that reflects the period 2000 - 2015 based on C2VsimFG with pumping adjusted to match groundwater recharge|
+|C2VSIM_MAR24_Radj | Steady state simulation that reflects the period 2000 - 2015 based on C2VsimFG with groundwater recharge adjusted to match pumping|
+|CVHM2_MAR24_Padj | Steady state simulation that reflects the period 2009 - 2019 based on C2VsimFG with pumping adjusted to match groundwater recharge|
+|CVHM2_MAR24_Radj | Steady state simulation that reflects the period 2009 - 2019 based on C2VsimFG with groundwater recharge adjusted to match pumping|
+
 
 
 ## Nitrate Loading Scenarios 
@@ -71,8 +80,8 @@ The following four options can be used to modify further the spatial selection o
 | Unsaturated scenario | Description |
 |--|--|
 |none|Assumes instantaneous transport through the zone|
-|C2VSIM_SPRING_2000 | Depth and recharge for spring 2000. This corresponds to slow travel times |
-|C2VSIM_SPRING_2015 | Depth and recharge for spring 2015. This corresponds to fast travel times |
+|CVHM2_MAR24 | Unsaturated depth based on CVHM2 water level simulation conditioned on DWR water level data [see more](https://github.com/UCD-GW-Nitrate/cv-unsat/blob/main/ConditionCVHM_WaterLevel.ipynb)|
+|C2VSIM_MAR24 |  Unsaturated depth based on C2VSimFG water level simulation conditioned on DWR water level data [see more](https://github.com/UCD-GW-Nitrate/cv-unsat/blob/main/ConditionC2VSim_WaterLevel.ipynb) |
 
 ## Recharge Maps
 [link to recharge maps](https://giorgk.users.earthengine.app/view/cvhm-recharge-redistribution)
