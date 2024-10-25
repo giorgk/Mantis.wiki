@@ -22,8 +22,11 @@ The following four options can be used to modify further the spatial selection o
 |--|--|--|
 |RadSelect|Float| After the keyword 3 floating numbers are expected `cx`, `cy`, `radius`. The coordinates must be given in the 3310 coordinate system and the radius in m. The simulation will use only wells that are closer than `radius` from the center (`cx`, `cy`).|
 |RectSelect| Float|After the keyword 4 floating numbers are expected. `xmin`, `ymin`, `xmax`, `ymax`. The simulation will include the wells inside the rectangle defined by the two points (`xmin`,`ymin`) and (`xmax`, `ymax`). The coordinates must be defined in 3310 coordinate system|
-|DepthRange|Float|After the keyword 2 floats are expected. `Dmin`, `Dmax`. The simulation will include the wells that the depth is greater that `Dmin` and less that `Dmax`.|
-|ScreenLenRange|Float| After the keyword 2 floats are expected. `SLmin`, `SLmax`. The simulation will include the wells that their screen length is greater that `SLmin` and less that `SLmax`.|
+|DepthRange|Float|After the keyword 2 floats are expected. `Dmin`, `Dmax`. The simulation will include the wells that the depth is greater than `Dmin` and less than `Dmax`.|
+|ScreenLenRange|Float| After the keyword 2 floats are expected. `SLmin`, `SLmax`. The simulation will include the wells that their screen length is greater than `SLmin` and less than `SLmax`.|
+|UnsatRange|Float|After the keyword 2 floats are expected. `Umin`, `Umax`. The simulation will include the wells that the unsaturated zone depth is greater than `Umin` and less than `Umax`.|
+|Wt2tRange|Float| After the keyword 2 floats are expected. `WTmin`, `WTmax`. The simulation will include the wells that the distance between water table and the top of the screen is greater than `WTmin` and less than `WTmax`.|
+
 
 
 ## Loading Scenario Options
