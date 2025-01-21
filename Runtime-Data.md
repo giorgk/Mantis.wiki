@@ -49,6 +49,7 @@ The following four options can be used to modify further the spatial selection o
 # Miscellaneous options
 |Keyword | Type |Description|
 |--|--|--|
+|initConcParam|[float float float float]| This is used to assign an initial concentration to wells. The first two numbers coorespond to the mean and standard deviation of the lognormal distribution. The third and fourth numbers are the minimum and maximum initial concentration. The format of the option is `initConcParam mean std min max`. If this option is missing then a zero initial concentration is assigned. If any of the `std min max` is negative the option is disabled and the concentration is set to zero.|
 |urfType| `LGNRM` or `ADE` | This specifies the type of URF. By default the `LGNRM` is used|
 |ADELR| [float float]| If the `urfType` is `ADE` we can further define decay $\lambda$ and retadration $R$. The first float correspond to decay and the second to retardation|
 |SourceArea|Mixed| This is used to modify the source area of the Irrigation wells. This is only for experimental purposes. After the keyword 4 numbers are expected <ul><li> Npixels: (_integer_) The number of cells to consider as the source area </li><li>minPixels: (_integer_) The minimum number of cells to consider as the source area</li><li>maxPixels: (_integer_) The maximum number of cells to consider as the source area</li><li>percPixels: (_float_) The number of cells to consider as the source area is calculated as percentage of the total source area for each streamline</li></ul>| 
