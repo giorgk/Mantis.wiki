@@ -49,6 +49,7 @@ The following four options can be used to modify further the spatial selection o
 # Miscellaneous options
 |Keyword | Type |Description|
 |--|--|--|
+|por|integer|This is the porosity for the transport simulation. The default value is 10%. Other available values are {10,20,30,40,50,60,70,80}. Note that you **can't** select intermediate values eg. 35|
 |initConcParam|[float float float float]| This is used to assign an initial concentration to wells. The first two numbers coorespond to the mean and standard deviation of the lognormal distribution. The third and fourth numbers are the minimum and maximum initial concentration. The format of the option is `initConcParam mean std min max`. If this option is missing then a zero initial concentration is assigned. If any of the `std min max` is negative the option is disabled and the concentration is set to zero.|
 |urfType| `LGNRM` or `ADE` | This specifies the type of URF. By default the `LGNRM` is used|
 |ADELR| [float float]| If the `urfType` is `ADE` we can further define decay $\lambda$ and retadration $R$. The first float correspond to decay and the second to retardation|
