@@ -1,27 +1,38 @@
-Mantis reads the initialization data from a configuration file as follows:
+# Initialization data
+Mantis initializes its runtime parameters by reading from a configuration file (e.g., config.ini). To launch Mantis with a specific configuration:
 ```
 MantisServer.exe -c config.ini
 ```
+## File Format Specifications
+1. File Extension:</br>
+While any extension is technically supported, we recommend using .ini because:
+    *   The file structure follows INI-style formatting conventions
+    *   Most text editors provide proper syntax highlighting for .ini files
+While the file can have any extension, we use the *.ini extension because the format of the file is similar to *.ini files and most editor know how to properly highlight the .ini data.
 
+2. Configuration Structure:
+The file organizes parameters into logical sections, with each section header enclosed in square brackets:
+```
+[SectionName]
+parameter = value
+```
 
-While the file can have any extension we use the *.ini extension because the format of the file is similar to *.ini files and most editor know how to properly highlight the .ini data.
-
-The configuration options are divided into sections:<br>
-The section names are enclosed in square brackets
-
-# Main configuration file
+# Configuration File Specifications
 The main configuration file contains 2 sections:
-## [ModelAreas]
-In the second version of Mantis we introduced the concept of Model Areas. Each model area has its own data sets. <br>
+## [ModelAreas] Section
+The second version of Mantis introduces the Model Areas concept, where each geographical region maintains its own distinct datasets.
+### Configuration options
+* **File**: Specifies the path to a text file containing Model Area definitions
 The ModelAreas section has only one option at the moment, the __File__ option.
-
-The file option is the name of the file that lists the Model Areas configuration files. The format of the file is
+### Model Areas File Format
 ```
 RegionName Filename
 ```
-Where `RegionName` is a code for the model area and the `filename` is the name of the file that lists of the input data specific to the model area.
+Where 
+* `RegionName` Unique identifier for the model area (must not contain spaces)
+* `filename` Path to the area-specific configuration file (absolute or relative)
 
-The following is an example of a ModelAreas file
+Example:
 ```
 # Region Name Path/to/file
 #The Region name has to be without spaces
@@ -36,18 +47,24 @@ CentralValley CV_inputs.ini
 # Main input file for Tulare
 #TuleRiver TuleRiver.ini
 ```
-Empty lines and lines that start with `#` are ignored. In this file the model area name is the CentralValley and the data associated with that are in the CV_inputs.ini.
+Notes:
+* Lines beginning with # are treated as comments
+* Empty lines are ignored
+* Paths are resolved relative to the working directory unless absolute paths are specified
 
 ## [ServerOptions]
-These are options specific to server
-* __PORT__ is the port number
-* __IP__ is the ip address. If it is empty the ip gets the value 127.0.0.1
-* __NTHREADS__  is the number of threads.
-* __RFmem__ controls for how long the RFURF data will remain into the memory.
-* __logFile__ If it is not empty all the console output will be printed in this file. The `Data.Path` does not affect this file. It is better to specify the full path along with the name for better control.
-* __logClearFreq__ If `logFile` is present this specifies how often the `lofFile` will be cleared.
-* __DebugPrefix__ 
-This is used as a prefix if ```DebugID``` is provided in the input scenario. It will use this prefix for the various files that are printed.
+Controls server behavior and performance parameters.
+### Configuration Parameters
+| Parameter      | Description | Default Value |
+|---------------|-------------|----------------|
+| `PORT`        | TCP port for server communication | *(required)* |
+| `IP`          | Server IP address | `127.0.0.1` (if empty) |
+| `NTHREADS`    | Number of worker threads | - |
+| `RFmem`       | Duration to retain RFURF data in memory (in server calls) | - |
+| `logFile`     | Absolute path for output logging (overrides console output) | - |
+| `logClearFreq`| Frequency (in server calls) to clear the log file | - |
+| `DebugPrefix` | Filename prefix for debug output files when `DebugID` is provided | - |
+
 
 # Model area configuration file
 For each Model area a separate configuration file must be prepared with the following sections:

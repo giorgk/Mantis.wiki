@@ -2,43 +2,74 @@ Welcome to the Mantis wiki!
 
 Here you can find all the information you need to run and interact with Mantis.
 
-Although the preferred way to run Mantis is via our [web interface](https://gwt.ucdavis.edu), we provide the option to run and interact with it locally on a desktop PC. 
+# Getting the executable
+The code is written in C++ and relies on libraries that are available for all major operating systems.
 
-Mantis is a server type application that requires two types of data. **Initialization** data and **runtime** data.
+For windows there are executables avaialble under [CPP/Bin](https://github.com/giorgk/Mantis/tree/master/CPP/BIN) folder. Make sure that the exe and all dlls are under the same folder nad that the antivirus does not block the execution
 
-# Initialization data
-A complete list of the initialization data can be found under the [Initialization Data page](https://github.com/giorgk/Mantis/wiki/Initialization-Data).
+The building process for all operating systems is provided in the [building section](https://github.com/giorgk/Mantis/wiki/Building-Mantis). 
 
- 
-# Runtime data
-Mantis does nothing until it receives an input message.
+# Running Mantis
+Mantis is a console application. To execute it, run the following command in your terminal (on Windows, you can use PowerShell):
+```
+MantisServer.exe -c config.ini
+```
+## Command line agruments
+The following options are available when running the Mantis executable:
 
-The input message has the `KEYWORD VALUE` format using spaces as separation character. 
+* `-v` : Displays the current version and exits.
+* `-h` : Shows the full list of available command-line options and exits.
+* `-c` config.ini : Runs the model using the parameters described in the config.ini fileRuns the model using the parameters specified in the provided configuration file (config.ini).
 
+# Getting started
+To help you begin working with Mantis, we have prepared several examples demonstrating:
+
+* Input file preparation
+* Scenario execution
+    
+    * Matlab guide for Tule River Example [REF](REF)
+    * Python guide for Tule River Example [REF](REF)
+
+These examples illustrate common workflows and provide practical guidance for configuring and running simulations.
+
+# Data Requirements for Mantis Server Application
+
+The **Mantis** server application processes two distinct types of data:  
+- **Initialization data** (loaded at startup)  
+- **Runtime data** (received during execution)
+
+## 1. Initialization Data  
+Mantis requires predefined datasets to initialize the system before execution. These configure model parameters, domain settings, and other essential parameters.  
+
+**Documentation**:  
+📄 [Initialization Data Specifications](https://github.com/giorgk/Mantis/wiki/Initialization-Data)  
+
+---
+## 2. Runtime Data (Input Message)  
+Mantis remains idle until receiving an input command.  
+
+The input message has the `KEYWORD VALUE` format using spaces as separation character.  
 The input message has to be one line. The end line character `\n` indicates the end of the message.
 
-Details about the input message options can be found under the [Runtime Data page](https://github.com/giorgk/Mantis/wiki/Runtime-Data).
+**Documentation**:  
+📄 [Runtime Data Options](https://github.com/giorgk/Mantis/wiki/Runtime-Data)  
 
-# Output data
+--- 
 
-For each input message the server replies with an output message which has the following format
+## 3. Output Data (Response Format)  
+Each input message triggers a structured response with the following format:
 ```
 STATUS Nwell Nyr v1 v2 ... vlast ENDMSG\n
 ```
-where
+### Field Descriptions  
+| Field       | Description                                                                 |
+|-------------|-----------------------------------------------------------------------------|
+| **STATUS**  | `1` (success) or `0` (failure). If `0`, an error message follows.           |
+| **Nwell**   | Number of wells in selected region(s) (*integer*)                           |
+| **Nyr**     | Number of simulated years (*integer*)                                       |
+| **v1...vlast** | Breakthrough curve (BTC) values (*float*). Sequence: First `Nyr` values = Well 1, next `Nyr` = Well 2, etc. |
+| **ENDMSG\n**| Message terminator with newline.                                            |
 
-* __STATUS__ 1 for success and 0 for failure. <br>
- If the status is 0 then a message will follow instead of the numbers. <br>
- If the status is 1 then the following info is listed:
+---
 
- * __Number of wells__ `Nwell` in the selected regions [int]
-
- * __Number of years__  `Nyr` number of simulation years [int]
-
- * __BreakThrough Curve values__ [float]: Repeat this for `Nwell x Nyr`. The first `Nyr` values correspond to the BTC of the first well, the next `Nyr` values correspond to the second well and so on so forth.
-
- * __ENDofMSG\n__ is appended at the end of the message along with the end line character `\n`. 
-
-
-
-
+Although the preferred way to run Mantis is via our [web interface](https://gwt.ucdavis.edu), we provide the option to run and interact with it locally on a desktop PC. 
