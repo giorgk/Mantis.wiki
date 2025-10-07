@@ -4,9 +4,9 @@ Here you can find all the information you need to run and interact with Mantis.
 
 # Getting the executable
 The code is written in C++ and relies on libraries that are available for all major operating systems.
-
-For windows there are executables avaialble under [CPP/Bin](https://github.com/giorgk/Mantis/tree/master/CPP/BIN) folder. Make sure that the exe and all dlls are under the same folder nad that the antivirus does not block the execution
-
+## Windows
+For windows there are executables avaialble under [CPP/Bin](https://github.com/giorgk/Mantis/tree/master/CPP/BIN) folder. Make sure that the `*exe` and all `*dlls` are under the same folder and that the antivirus does not block the execution.
+## All operating systems
 The building process for all operating systems is provided in the [building section](https://github.com/giorgk/Mantis/wiki/Building-Mantis). 
 
 # Running Mantis
@@ -19,14 +19,13 @@ The following options are available when running the Mantis executable:
 
 * `-v` : Displays the current version and exits.
 * `-h` : Shows the full list of available command-line options and exits.
-* `-c` config.ini : Runs the model using the parameters described in the config.ini fileRuns the model using the parameters specified in the provided configuration file (config.ini).
+* `-c` config.ini : Runs the model using the parameters specified in the provided configuration file (config.ini).
 
 # Getting started
 To help you begin working with Mantis, we have prepared several examples demonstrating:
 
 * Input file preparation
 * Scenario execution
-    
     * Matlab guide for Tule River Example [REF](REF)
     * Python guide for Tule River Example [REF](REF)
 

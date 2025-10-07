@@ -2,6 +2,9 @@
 
 The keywords have to use the exact lower Capital case as it appears on the list but they can be listed in any order
 
+> [!NOTE]  
+> The default values in the description column and in the tables below correspond to our Central Valley simulation
+
 ## Scenario Options
 |Keyword | Type |Description|
 |--|--|--|
