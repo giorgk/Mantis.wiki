@@ -19,7 +19,8 @@ The following options are available when running the Mantis executable:
 
 * `-v` : Displays the current version and exits.
 * `-h` : Shows the full list of available command-line options and exits.
-* `-c` config.ini : Runs the model using the parameters specified in the provided configuration file (config.ini).
+* `-c` : config.ini : Runs the model using the parameters specified in the provided configuration file (config.ini).
+* `-n` : Number of threads. You can define number of threads in the configuration file. However. with this option one can overwrite the value in the file
 
 # Getting started
 To help you begin working with Mantis, we have prepared several examples demonstrating:
