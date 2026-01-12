@@ -26,8 +26,10 @@ To help you begin working with Mantis, we have prepared several examples demonst
 
 * Input file preparation
 * Scenario execution
-    * Matlab guide for Tule River Example [REF](REF)
-    * Python guide for Tule River Example [REF](REF)
+    * [Matlab guide for Tule River Example](RunningMantisExample.ipynb) \
+      :warning: As we have stoped using Matlab for over a year now the above code does 
+       not align with the python code below. However, it gives you an overview of the workflow  :warning:
+    * [Python notebook for Tule River Example](TLR_example.ipynb)
 
 These examples illustrate common workflows and provide practical guidance for configuring and running simulations.
 
