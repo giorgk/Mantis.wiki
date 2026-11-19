@@ -3,7 +3,7 @@
 The keywords have to use the exact lower Capital case as it appears on the list but they can be listed in any order
 
 > [!NOTE]  
-> The default values in the description column and in the tables below correspond to our Central Valley simulation
+> The default values in the description column and in the tables below correspond to our Central Valley simulation which are available upon request. Alternatively one can use our web interface at [https://npsat.ucdavis.edu](https://npsat.ucdavis.edu) to run Mantis. 
 
 ## Scenario Options
 |Keyword | Type |Description|
@@ -47,12 +47,15 @@ The following four options can be used to modify further the spatial selection o
 |minRch|Float| This parameter is used when the unit of the selected loading is `MASS`. The Mass loading is converted to concentration after the loading value is divided by the respective recharge. However, in some cases the recharge maybe very small which would result unrealistically large concentrations. To avoid this situation if the recharge of the flow simulation is less that `minRecharge` then the `minRecharge` value is used. The `minRecharge` value should be set in **`mm/year`**. The default value is 10 mm/year. This is a required parameter and cannot be negative or zero.|
 |rchMap | String | For every flow scenario there is a default recharge map specified in the well files. If the `rchMap` is empty Mantis will use the default.  It is possible to use a different one by specifying a recharge map. The available maps are listed in the [recharge table](#recharge-maps)|
 |maxConc| Float | In some cases it is difficult to estimate a good value for `minRecharge`. `maxConc` it is used as an additional upper limit for the concentration loading. The units for this parameter is **`mg/l`**. By default a value of 250 `mg/l` is used. The use of negative or zero value disables this limit |
-|loadTrans|Mixed| This option allows to mix the loading between different scenarios at different times. After the keyword 3 parameters are expected <ul><li> Loading scenario Name: (_string_) This is the starting loading scenario</li><li>startMixYear: (_integer_) This is the year to start the blending of the two loading scenarios</li><li>endMixYear: (_integer_) This is the year to end the blending of the two loading scenarios</li></ul> Lets suppose that `loadScen = SWAT1` and `LoadTrans = GNLM 2005 2020`. The final loading will be `GNLM` from 1945-2005, `SWAT1` from 2020 -end of simulation and from 2006 - 2019 `GNLM*(t-1) + SWAT1*t` where `t = (year-startMixYear)/(endMixYear - startMixYear)` </br> By default the server sets this parameter to `GNLM 2005 2015`. To disable this pass `NONE 0 0`. If the `loadScen` is `GNLM` then it is more efficient to disable this option. |
+|loadTrans|Mixed| This option allows to mix the loading between different scenarios at different times. After the keyword 3 parameters are expected <ul><li> Loading scenario Name: (_string_) This is the starting loading scenario</li><li>startMixYear: (_integer_) This is the year to start the blending of the two loading scenarios</li><li>endMixYear: (_integer_) This is the year to end the blending of the two loading scenarios</li></ul> Lets suppose that `loadScen = SWAT1` and `LoadTrans = GNLM 2005 2020`. The final loading will be `GNLM` from 1945-2005, `SWAT1` from 2020 -end of simulation and from 2006 - 2019 `GNLM*(t-1) + SWAT1*t` where `t = (year-startMixYear)/(endMixYear - startMixYear)` </br> By default the server sets this parameter to `NONE 0 0`. |
 
 # Miscellaneous options
 |Keyword | Type |Description|
 |--|--|--|
 |por|integer|This is the porosity for the transport simulation. The default value is 10%. Other available values are {10,20,30,40,50,60,70,80}. Note that you **can't** select intermediate values eg. 35|
+| surfConc | float | This is the concentration of the surface water. The default value is 0. |
+| surfRivDist| float | This is the distance from the river. If any streamline originates at a distance closer that `surfRivDist` the concentration will be set to `surfConc`. The default value is 50 |
+| surfRivInfl| float | This is the distance that controls the zone of inlfuence of the river. If any streamline originates at a distance closer that `surfRivInfl` but greater that `surfRivDist` the concentration will be set to `surfConc` multiplied by a factor that is inversely proportional to the distance from the river. The factor is calculated as `(surfRivDist - distance)/(surfRivInfl - surfRivDist)` |
 |initConcParam|[float float float float]| This is used to assign an initial concentration to wells. The first two numbers coorespond to the mean and standard deviation of the lognormal distribution. The third and fourth numbers are the minimum and maximum initial concentration. The format of the option is `initConcParam mean std min max`. If this option is missing then a zero initial concentration is assigned. If any of the `std min max` is negative the option is disabled and the concentration is set to zero.|
 |urfType| `LGNRM` or `ADE` | This specifies the type of URF. By default the `LGNRM` is used|
 |ADELR| [float float]| If the `urfType` is `ADE` we can further define decay $\lambda$ and retadration $R$. The first float correspond to decay and the second to retardation|
@@ -81,11 +84,13 @@ The following four options can be used to modify further the spatial selection o
 ## Nitrate Loading Scenarios 
 |N Loading scenario | Unit | Description |
 |--|--|--|
-|GNLM |MASS | The N loading is based on [GNLM](https://ucd-cws.github.io/nitrates/maps/) historic and future predictions. It covers a period between 1945 - 2050 with 15 years increments |
-|SWAT1 | CONC | Concentrations history (1990 - 2015) based on _Baseline_|
-|SWAT2 | CONC | Concentrations history (1990 - 2015) based on _High Fertilization_|
-|SWAT3 | CONC | Concentrations history (1990 - 2015) based on _High Irrigation_|
-|SWAT4 | CONC | Concentrations history (1990 - 2015) based on _High Irrigation and High Fertilization_|
+|GNLM_Full |MASS | The N loading is based on [GNLM](https://ucd-cws.github.io/nitrates/maps/) historic and future predictions. It covers a period between 1945 - 2050 with 15 years increments |
+|GNLM_Half |MASS | The N loading is based on [GNLM](https://ucd-cws.github.io/nitrates/maps/) historic and future predictions. It covers a period between 1945 - 2050 with 15 years increments |
+|GNLM_No |MASS | The N loading is based on [GNLM](https://ucd-cws.github.io/nitrates/maps/) historic and future predictions. It covers a period between 1945 - 2050 with 15 years increments |
+|SWAT1 (obsolete) | CONC | Concentrations history (1990 - 2015) based on _Baseline_|
+|SWAT2 (obsolete) | CONC | Concentrations history (1990 - 2015) based on _High Fertilization_|
+|SWAT3 (obsolete) | CONC | Concentrations history (1990 - 2015) based on _High Irrigation_|
+|SWAT4 (obsolete) | CONC | Concentrations history (1990 - 2015) based on _High Irrigation and High Fertilization_|
 
 
 ## Unsaturated Scenarios
